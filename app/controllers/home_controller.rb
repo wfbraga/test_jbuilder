@@ -1,5 +1,3 @@
 class HomeController < ApplicationController
-  def index
-        render json: message
-  end
+  def index; end
 end

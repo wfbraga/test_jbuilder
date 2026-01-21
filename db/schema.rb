@@ -10,13 +10,21 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_01_20_172922) do
+ActiveRecord::Schema[8.1].define(version: 2026_01_21_122548) do
+  create_table "clients", force: :cascade do |t|
+    t.string "cdp", limit: 20
+    t.datetime "created_at", null: false
+    t.string "name", limit: 150
+    t.string "phone", limit: 20
+    t.datetime "updated_at", null: false
+  end
+
   create_table "veicles", force: :cascade do |t|
+    t.string "car_type", limit: 30
     t.string "color", limit: 20
     t.datetime "created_at", null: false
     t.string "name", limit: 50
     t.string "plate", limit: 10
-    t.string "type", limit: 30
     t.datetime "updated_at", null: false
     t.integer "year", limit: 4
   end
