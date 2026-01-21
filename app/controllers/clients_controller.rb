@@ -1,38 +1,46 @@
 class ClientsController < ApplicationController
   rescue_from ActiveRecord::RecordNotFound, with: :render_not_found_response
+  before_action :set_client, only: %i[ show update destroy ]
+
   def index
-    @clients = Client.all
+    clients = Client.all
+    render json: clients, status: :ok
   end
+
   def show
-    @client = Client.find(params[:id])
+    render json: @client, status: :ok
   end
+
   def create
-    @client = Client.new(client_params)
-    if @client.save
-      render "show", status: :created
+    client = Client.new(client_params)
+    if client.save
+      render json: client, status: :created
     else
-      render json: @client.errors, status: :unprocessable_entity
+      render json: client.errors, status: :unprocessable_entity
     end
   end
 
   def update
-    @client = Client.find(params[:id])
     if @client.update(client_params)
-      render "show", status: :ok
+      render json: @client, status: :ok
     else
       render json: @client.errors, status: :unprocessable_entity
     end
   end
 
   def destroy
-    @client = Client.find(params[:id])
     @client.destroy
     head :no_content
   end
 
   private
+
+  def set_client
+    @client = Client.find(params[:id])
+  end
+
   def client_params
-    params.required(:client).permit(:id, :name, :cdp, :phone)
+    params.require(:client).permit(:name, :cdp, :phone)
   end
 
   def render_not_found_response
