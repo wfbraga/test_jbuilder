@@ -1,11 +1,7 @@
 Rails.application.routes.draw do
   resources :veicles
 
-  get "/clients", to: "clients#index"
-  get "/clients/:id", to: "clients#show"
-  post "/clients", to: "clients#create"
-  delete "/clients/:id", to: "clients#destroy"
-  match "/clients/:id", to: "clients#update", via: [:patch, :put]
+  resources :clients, only: %i[index show create update destroy]
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
