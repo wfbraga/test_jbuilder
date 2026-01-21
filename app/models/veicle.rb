@@ -1,0 +1,2 @@
+class Veicle < ApplicationRecord
+end
